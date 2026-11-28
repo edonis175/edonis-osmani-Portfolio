@@ -1,0 +1,7 @@
+# Never ship VCS / editor cruft to Vercel
+.git/
+.gitignore
+*.md
+.DS_Store
+Thumbs.db
+node_modules/
