@@ -28,7 +28,7 @@ A modern, minimalist, dark-mode-first portfolio web application built for a MERN
 
 ```text
 edonis-osmani-portfolio/
-├── Index.html         # Main application markup
+├── index.html         # Main application markup
 ├── styles/
 │   └── main.css       # Design tokens, themes, layout & component styles
 ├── scripts/
@@ -44,7 +44,37 @@ edonis-osmani-portfolio/
    ```bash
    git clone https://github.com/edonis175/edonis-osmani-portfolio.git
    ```
-2. Open `Index.html` directly in your browser or run a local development server (e.g., using Live Server in VS Code).
+2. Open `index.html` directly in your browser or run a local development server (e.g., using Live Server in VS Code).
+
+---
+
+## ☁️ Deploy to Vercel
+
+This is a fully static site (no build step, no backend), so it deploys to Vercel as-is.
+
+### Option A — Vercel dashboard (recommended)
+
+1. Push this repository to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and **Import** the repo.
+3. Leave the framework preset as **Other** and the build/output settings **empty** — there is nothing to build.
+4. Click **Deploy**. Vercel serves the repo root, so `/` resolves to `index.html`.
+
+Every push to `main` then triggers an automatic production deploy, and every pull request gets a preview URL.
+
+### Option B — Vercel CLI
+
+```bash
+npm i -g vercel
+vercel login
+vercel          # deploy a preview
+vercel --prod   # deploy to production
+```
+
+### Deploy configuration notes
+
+- `vercel.json` sets `cleanUrls` (serves `/about` instead of `/about.html`), adds long-lived caching for `images/`, and applies basic security headers.
+- `.vercelignore` keeps git metadata and docs out of the uploaded bundle.
+- The markup is loaded from `index.html` — the lowercase name matters, because Vercel's Linux filesystem is case-sensitive.
 
 ---
 
